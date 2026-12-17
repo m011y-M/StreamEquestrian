@@ -6,3 +6,7 @@ next-env.d.ts
 *.tsbuildinfo
 
 .env.local
+
+# Local Supabase runtime state
+supabase/.branches/
+supabase/.temp/
