@@ -44,11 +44,16 @@ export default async function Home() {
           <section className="widget featured-widget">
             <div className="row"><h2>Featured Media</h2><Link href="/media">View All →</Link></div>
             <div className="cards">
-              {(photoFeed.slides.length > 0 ? photoFeed.slides.slice(0, 3) : sampleMedia).map((slide, index) => {
-                const source = "image" in slide
-                  ? { title: slide.title, slug: "other", img: slide.image, meta: `${slide.title} · Featured photography` }
-                  : slide;
-                return <MediaCard key={"image" in slide ? slide.image : slide.img} {...source} />;
+              {photoFeed.slides.slice(0, 3).map((slide) => {
+                return (
+                  <MediaCard
+                    key={slide.image}
+                    title={slide.title}
+                    slug="other"
+                    img={slide.image}
+                    meta={`${slide.title} · Featured photography`}
+                  />
+                );
               })}
             </div>
           </section>

@@ -29,11 +29,16 @@ export default async function Section({ params }: { params: Promise<{ section: s
       {section === "media" ? (
         <>
           <div className="cards">
-            {(photoFeed?.slides.length ? photoFeed.slides.slice(0, 3) : sampleMedia).map((slide, index) => {
-              const source = "image" in slide
-                ? { title: slide.title, slug: "other", img: slide.image, meta: `${slide.title} · Featured photography` }
-                : slide;
-              return <MediaCard key={"image" in slide ? slide.image : slide.img} {...source} />;
+            {photoFeed?.slides.slice(0, 3).map((slide) => {
+              return (
+                <MediaCard
+                  key={slide.image}
+                  title={slide.title}
+                  slug="other"
+                  img={slide.image}
+                  meta={`${slide.title} · Featured photography`}
+                />
+              );
             })}
           </div>
           <section className="panel"><h2>Submit media</h2><UploadMedia /></section>

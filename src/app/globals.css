@@ -19,7 +19,7 @@ input { border: 0; background: none; width: 100%; font: inherit; font-size: .9re
 details { position: relative; } summary { cursor: pointer; list-style: none; }
 details div { position: absolute; right: 0; z-index: 2; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 10px; width: 170px; display: grid; gap: 6px; }
 .round { border-radius: 50%; }
-.hero { position: relative; color: #fff; height: 278px; padding: 28px 52px; border-radius: 14px; background: linear-gradient(90deg, #3d3a33 37%, #3d3a3300 62%), url(/hero.jpg) right center / auto 100% no-repeat, #3d3a33; }
+.hero { position: relative; color: #fff; height: 278px; padding: 28px 52px; border-radius: 14px; background: linear-gradient(90deg, #3d3a33 37%, #3d3a3300 62%), #3d3a33; }
 .hero h1 { font-size: 2.75rem; margin: 0; font-weight: 600; }
 .hero hr { width: 32px; height: 3px; background: #7fb98a; border: 0; margin: 14px 0; }
 .hero p { font: italic 1.4rem system-ui; margin: 0 0 20px; }
@@ -63,7 +63,7 @@ figure { margin: 1.5rem 0; } iframe { width: 100%; aspect-ratio: 16 / 9; border:
   header > details { grid-row: 1; grid-column: 2; }
   header > details summary { height: 44px; display: grid; place-items: center; }
   .me { grid-row: 1; grid-column: 3; }
-  .hero { height: 380px; padding: 20px; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; background: linear-gradient(#0000 30%, #1d1c17e6 80%), url(/hero.jpg) 39% center / cover; }
+  .hero { height: 380px; padding: 20px; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; background: linear-gradient(#0000 30%, #1d1c17e6 80%), #3d3a33; }
   .hero h1 { font-size: 1.9rem; }
   .hero hr, .dots { display: none; }
   .hero p { font-size: 1rem; margin: 6px 0 14px; }
@@ -97,6 +97,7 @@ footer { padding: 12px 0; font-size: .85rem; text-decoration: underline; }
 .auth-form select { width: 100%; min-height: 44px; border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; background: #fff; }
 .video-card { display: grid; gap: 8px; margin: 16px 0; }
 .video-card video { width: 100%; max-height: 520px; border-radius: 12px; background: #0d1d16; }
+.video-card iframe { width: 100%; min-height: 560px; border: 0; border-radius: 12px; background: #fff; }
 figure video { width: 100%; max-height: 520px; border-radius: 12px; background: #0d1d16; }
 .profile-signout { display: flex; align-items: center; gap: 8px; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
 .tabs button { min-height: 44px; padding: 6px 16px; border: 0; border-radius: 2rem; background: transparent; color: inherit; font: inherit; cursor: pointer; }

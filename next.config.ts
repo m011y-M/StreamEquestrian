@@ -7,7 +7,7 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: https://upload.wikimedia.org https://thumb.wikimedia.org",
   "media-src 'self' https://upload.wikimedia.org https://commons.wikimedia.org",
-  "frame-src https://www.youtube-nocookie.com",
+  "frame-src https://www.youtube-nocookie.com https://www.instagram.com",
   "object-src 'none'",
   "base-uri 'self'",
   "frame-ancestors 'none'",

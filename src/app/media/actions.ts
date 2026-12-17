@@ -29,9 +29,14 @@ export async function createExternalVideo(input: {
   const title = input.title.trim().slice(0, 160);
   if (title.length < 1) return { ok: false, message: "Enter a media title." };
 
-  const { parseYouTubeVideoId } = await import("@/server/embeds/youtube");
-  const videoId = parseYouTubeVideoId(input.videoUrl);
-  if (!videoId) return { ok: false, message: "Only supported YouTube videos can be submitted." };
+  const { parseYouTubeVideoId, parseInstagramShortcode } = await import("@/server/embeds/youtube");
+  const youtubeId = parseYouTubeVideoId(input.videoUrl);
+  const instagramShortcode = parseInstagramShortcode(input.videoUrl);
+  if (!youtubeId && !instagramShortcode) {
+    return { ok: false, message: "Only supported YouTube or Instagram posts can be submitted." };
+  }
+  const externalProvider = youtubeId ? "youtube" : "instagram";
+  const externalVideoId = youtubeId ?? instagramShortcode!;
 
   const supabase = await createSupabaseServerClient();
   if (!supabase) return { ok: false, message: "Media storage is not configured." };
@@ -63,8 +68,8 @@ export async function createExternalVideo(input: {
     discipline_id: disciplineId,
     title,
     media_kind: "external_video",
-    external_provider: "youtube",
-    external_video_id: videoId,
+    external_provider: externalProvider,
+    external_video_id: externalVideoId,
     publication_state: "pending",
   });
   if (error) return { ok: false, message: "Media could not be submitted." };

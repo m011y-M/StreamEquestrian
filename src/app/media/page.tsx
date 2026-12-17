@@ -1,11 +1,29 @@
 import { getHeroPhotoFeed } from "@/lib/commons-photos";
 import { getEquestrianVideos } from "@/lib/commons-videos";
+import { createInstagramEmbed } from "@/server/embeds/youtube";
+import { createSupabaseServerClient } from "@/server/supabase/server";
 
 export default async function MediaPage() {
   const [photoFeed, videos] = await Promise.all([
     getHeroPhotoFeed(),
     getEquestrianVideos(),
   ]);
+  const supabase = await createSupabaseServerClient();
+  const { data: communityMedia } = supabase
+    ? await supabase
+        .from("media_items")
+        .select("id, title, external_provider, external_video_id")
+        .eq("publication_state", "published")
+        .eq("external_provider", "instagram")
+        .limit(12)
+    : { data: null };
+  const instagramPosts = (communityMedia ?? [])
+    .map((item) => ({
+      id: item.id,
+      title: item.title,
+      embed: createInstagramEmbed(item.external_video_id),
+    }))
+    .filter((item): item is typeof item & { embed: NonNullable<typeof item.embed> } => item.embed !== null);
 
   return (
     <>
@@ -45,6 +63,28 @@ export default async function MediaPage() {
           </article>
         ))}
       </section>
+      {instagramPosts.length > 0 && (
+        <section className="panel">
+          <h2>Equestrian Instagram posts</h2>
+          {instagramPosts.map((item) => (
+            <article className="video-card" key={item.id}>
+              <iframe
+                src={item.embed.embedUrl}
+                title={item.title}
+                loading="lazy"
+                sandbox="allow-scripts allow-same-origin"
+                referrerPolicy="strict-origin-when-cross-origin"
+              />
+              <h3>{item.title}</h3>
+              <p>
+                <a href={item.embed.postUrl} target="_blank" rel="noreferrer">
+                  View original Instagram post
+                </a>
+              </p>
+            </article>
+          ))}
+        </section>
+      )}
     </>
   );
 }

@@ -55,64 +55,6 @@ type Candidate = {
   country: "United States" | "Argentina";
 };
 
-const localHeroSlides: HeroSlide[] = [
-  {
-    title: "Polo",
-    subtitle: "Equestrian sport · local preview photograph",
-    image: "/hero-polo.jpg",
-    alt: "Polo players racing across a field",
-    photographer: "StreamEquestrian",
-    country: "United States",
-    source: "/hero-polo.jpg",
-    license: "Local preview",
-    licenseUrl: "/",
-  },
-  {
-    title: "Show jumping",
-    subtitle: "Equestrian sport · local preview photograph",
-    image: "/hero-showjump.jpg",
-    alt: "A show jumping horse and rider clearing a fence",
-    photographer: "StreamEquestrian",
-    country: "United States",
-    source: "/hero-showjump.jpg",
-    license: "Local preview",
-    licenseUrl: "/",
-  },
-  {
-    title: "Eventing",
-    subtitle: "Equestrian sport · local preview photograph",
-    image: "/hero-eventing.jpg",
-    alt: "An eventing rider jumping across country",
-    photographer: "StreamEquestrian",
-    country: "United States",
-    source: "/hero-eventing.jpg",
-    license: "Local preview",
-    licenseUrl: "/",
-  },
-  {
-    title: "Dressage",
-    subtitle: "Equestrian sport · local preview photograph",
-    image: "/hero.jpg",
-    alt: "An equestrian rider and horse",
-    photographer: "StreamEquestrian",
-    country: "United States",
-    source: "/hero.jpg",
-    license: "Local preview",
-    licenseUrl: "/",
-  },
-  {
-    title: "Show jumping",
-    subtitle: "Equestrian sport · local preview photograph",
-    image: "/m1.png",
-    alt: "A show jumping horse and rider in a competition",
-    photographer: "StreamEquestrian",
-    country: "United States",
-    source: "/m1.png",
-    license: "Local preview",
-    licenseUrl: "/",
-  },
-];
-
 function plainText(value: string | undefined, maxLength = 180): string {
   return (value ?? "")
     .replace(/<[^>]*>/g, " ")
@@ -304,14 +246,14 @@ export async function getHeroPhotoFeed(): Promise<{ slides: HeroSlide[]; status:
   });
   if (candidates.length === 0) {
     console.warn("No recent, attribution-ready equestrian photos from the United States or Argentina are available.");
-    return { slides: localHeroSlides, status: "fallback" };
+    return { slides: [], status: "empty" };
   }
 
   const recentCandidates = [...new Map(candidates.map((candidate) => [candidate.title, candidate])).values()]
     .sort((a, b) => b.timestamp - a.timestamp);
   if (recentCandidates.length === 0) {
     console.warn("Wikimedia Commons returned no recent, attribution-ready photos from the selected countries.");
-    return { slides: localHeroSlides, status: "fallback" };
+    return { slides: [], status: "empty" };
   }
 
   const endDate = new Date(Date.now() - 24 * 60 * 60 * 1000);
@@ -361,19 +303,8 @@ export async function getHeroPhotoFeed(): Promise<{ slides: HeroSlide[]; status:
   }
 
   const slides = chosen.map((candidate) => candidate.slide);
-  const seenImages = new Set(slides.map((slide) => slide.image));
-  let addedFallback = false;
-  for (const fallback of localHeroSlides) {
-    if (slides.length >= 5) break;
-    if (!seenImages.has(fallback.image)) {
-      slides.push(fallback);
-      seenImages.add(fallback.image);
-      addedFallback = true;
-    }
-  }
-
   return {
     slides,
-    status: addedFallback ? "fallback" : hasViewData ? "popular" : "recent",
+    status: hasViewData ? "popular" : "recent",
   };
 }

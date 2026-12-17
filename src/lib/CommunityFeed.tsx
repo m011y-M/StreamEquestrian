@@ -6,11 +6,9 @@ import { createCommunityPost, type CommunityActionResult } from "@/app/community
 
 type FeedTab = "for-you" | "following" | "trending";
 
-const fallbackImages = ["/hero-polo.jpg", "/hero-showjump.jpg", "/hero-eventing.jpg", "/hero.jpg"];
-
 export default function CommunityFeed({
   initialPosts = [],
-  images = fallbackImages,
+  images = [],
 }: {
   initialPosts?: string[];
   images?: string[];
@@ -39,7 +37,6 @@ export default function CommunityFeed({
     : tab === "trending"
       ? [...images.slice(1), ...images.slice(0, 1)]
       : images;
-  const visibleImages = tabImages.length > 0 ? tabImages : fallbackImages;
 
   return (
     <section className="panel community-panel">
@@ -70,7 +67,7 @@ export default function CommunityFeed({
       )}
       {message && <p role="status">{message}</p>}
       <div className="feed">
-        {visibleImages.map((image, index) => (
+        {tabImages.map((image, index) => (
           <img
             key={`${image}-${index}`}
             src={image}

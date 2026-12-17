@@ -104,7 +104,9 @@ function ExternalVideoForm({ onResult }: { onResult: (message: string) => void }
           <option value="other">Other</option>
         </select>
       </label>
-      <label>YouTube URL<input name="videoUrl" type="url" required placeholder="https://youtube.com/watch?v=..." /></label>
+      <label>Public YouTube or Instagram URL
+        <input name="videoUrl" type="url" required placeholder="https://www.youtube.com/watch?v=... or https://www.instagram.com/p/..." />
+      </label>
       <button className="button dark" type="submit">Submit video</button>
     </form>
   );
