@@ -1,6 +1,7 @@
 import Toggle from "@/lib/Toggle";
 import { notFound } from "next/navigation";
-import { disciplines, videos } from "@/lib/content";
+import Link from "next/link";
+import { disciplines, approvedVideos } from "@/lib/content";
 import { getCurrentUser } from "@/server/auth/session";
 import { createSupabaseServerClient } from "@/server/supabase/server";
 import { createYouTubeEmbed } from "@/server/embeds/youtube";
@@ -15,7 +16,7 @@ export default async function Discipline({ params }: { params: Promise<{ slug: s
   const { slug } = await params;
   const discipline = disciplines.find((d) => d.slug === slug);
   if (!discipline) notFound();
-  const list = videos
+  const list = approvedVideos()
     .filter((v) => v.discipline === slug)
     .map((v) => ({ ...v, embed: createYouTubeEmbed(v.videoId) }))
     .filter((v) => v.embed !== null);
@@ -81,7 +82,7 @@ export default async function Discipline({ params }: { params: Promise<{ slug: s
             allowFullScreen
           />
           <figcaption>
-            {v.title}. {v.credit}. <a href={v.embed!.watchUrl}>Watch on YouTube</a>
+            <Link href={`/videos/${v.videoId}`}>{v.title}</Link>. {v.credit}. <a href={v.embed!.watchUrl}>Watch on YouTube</a>
           </figcaption>
         </figure>
       ))}

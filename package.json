@@ -6,6 +6,7 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
+    "check:embeds": "node scripts/check-embeds.mjs",
     "check": "npm run typecheck && npm run build",
     "db:test": "npx supabase test db"
   },

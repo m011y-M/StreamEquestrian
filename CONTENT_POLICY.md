@@ -27,3 +27,6 @@ Honor every owner request quickly: delete the entry and deploy.
 
 ## Important
 An embed is the normal permitted way to show someone else's video, but it is not a license, and this checklist is not legal advice. For commercial use (ads, subscriptions), talk to a lawyer.
+
+## Approval log
+- 2026-12-19: the site owner approved all 15 seed YouTube videos in `src/lib/content.ts`. The weekly embed check reports any that become unavailable or stop allowing embedding.

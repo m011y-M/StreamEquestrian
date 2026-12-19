@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Icon, { type IconName } from "@/lib/Icon";
 
-const items: [IconName, string, string][] = [["home", "Home", "/"], ["search", "Discover", "/discover"], ["users", "Following", "/following"], ["calendar", "Events", "/events"], ["media", "Media", "/media"], ["chat", "Livestreams", "/live"], ["chat", "Community", "/community"], ["bookmark", "Saved", "/saved"]];
+const items: [IconName, string, string][] = [["home", "Home", "/"], ["search", "Discover", "/discover"], ["users", "Following", "/following"], ["calendar", "Events", "/events"], ["media", "Media", "/media"], ["media", "Videos", "/videos"], ["chat", "Livestreams", "/live"], ["chat", "Community", "/community"], ["bookmark", "Saved", "/saved"]];
 
 export default function SideNav() {
   const path = usePathname();

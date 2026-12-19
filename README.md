@@ -23,18 +23,22 @@ Events, disciplines (polo, eventing, show jumping, dressage, racing, Western, hu
 ## Cost
 Everything runs on free tiers: Vercel (hosting), Supabase (database and auth) and GitHub (code and CI). Check each provider's current limits. A custom domain is optional (about $10 to $15 a year). Upstash Redis for rate limiting is optional and also has a free tier.
 
-## Roadmap
-1. Finish the rights review for every `pending-review` video, then mark it `approved`.
-2. Replace sample images in `public/` with credited, real photographs.
-3. Add Western and racing video from verified sources, and more beginner explainers.
-4. Add article, venue and organization pages backed by the database.
-5. Add breeds, breeding and coaching content.
-6. Add a real events calendar with current dates.
-7. Automated checks for dead or blocked embeds.
+## Status
+Done:
+- Secure Next.js and Supabase platform, with authentication, row-level security and moderation.
+- Disciplines: polo, show jumping, eventing, dressage, racing, Western, hunting, endurance.
+- 15 approved YouTube videos from official channels, with a `/videos` library and a detail page for each.
+- Licensed photos and video from Wikimedia Commons, with credit and license shown.
+- Instagram embed support, weekly automatic embed health check (`npm run check:embeds`).
 
-See the [architecture and development plan](docs/architecture-development-plan.md)
-for the proposed stack, security model, folder structure, risks, and phased
-implementation approach.
+## Roadmap
+1. Replace unverified sample images in `public/` with credited, real photographs.
+2. Add a verified Western video and more beginner explainers.
+3. Add article, venue and organization pages backed by the database.
+4. Add breeds, breeding and coaching content, then a verified coach directory.
+5. Add a real events calendar with current dates.
+6. Livestream discovery (plan phase 5), after a rights and cost review.
+7. Accessibility audit and launch hardening (plan phase 4 gate).
 
 ## Local development
 

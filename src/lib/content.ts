@@ -11,25 +11,25 @@ export const disciplines = [
 ];
 
 // Add only videos you have the right to embed. videoId is the 11 characters after "v=".
-// status: "pending-review" until the checklist in CONTENT_POLICY.md has been completed, then "approved".
+// status: "pending-review" until the checklist in CONTENT_POLICY.md is completed, then "approved".
 // All entries play through the official YouTube embed from the owner's own channel. Nothing is re-hosted.
 export type SeedVideo = { title: string; discipline: string; videoId: string; credit: string; status: "pending-review" | "approved" };
 export const videos: SeedVideo[] = [
-  { title: "Grand Prix, FEI Dressage World Cup 2025/26, Göteborg", discipline: "dressage", videoId: "x_fXgq5s5cA", credit: "FEI YouTube channel", status: "pending-review" },
-  { title: "Grand Prix Freestyle, FEI Dressage Nations Cup 2026, Hagen", discipline: "dressage", videoId: "Vy4Suxxwlv4", credit: "FEI YouTube channel", status: "pending-review" },
-  { title: "Grand Prix Freestyle, FEI Dressage Nations Cup, Hickstead", discipline: "dressage", videoId: "W_4TcsSPWZo", credit: "FEI YouTube channel", status: "pending-review" },
-  { title: "Grand Prix Freestyle, FEI Dressage Nations Cup, Compiègne", discipline: "dressage", videoId: "ySXECig6ksU", credit: "FEI YouTube channel", status: "pending-review" },
-  { title: "Longines Grand Prix, FEI Jumping Nations Cup 2019, Langley", discipline: "show-jumping", videoId: "ppaomtEEERw", credit: "FEI YouTube channel", status: "pending-review" },
-  { title: "Longines Grand Prix, FEI Jumping Nations Cup 2019, St. Gallen", discipline: "show-jumping", videoId: "qO7to-xVqyE", credit: "FEI YouTube channel", status: "pending-review" },
-  { title: "Longines Grand Prix, FEI Jumping Nations Cup 2019, Dublin", discipline: "show-jumping", videoId: "IcaUqA3rf0Y", credit: "FEI YouTube channel", status: "pending-review" },
-  { title: "Full replay: Grand Prix, FEI Jumping Nations Cup 2018, St. Gallen", discipline: "show-jumping", videoId: "25gVVveXHjk", credit: "FEI YouTube channel", status: "pending-review" },
-  { title: "Cross-country, FEI Eventing Nations Cup 2022, Pratoni", discipline: "eventing", videoId: "A70NcS88SeM", credit: "FEI YouTube channel", status: "pending-review" },
-  { title: "Cross-country course walk-through, FEI World Championships 2022", discipline: "eventing", videoId: "I3mobxcAuoI", credit: "Organising committee, Pratoni 2022", status: "pending-review" },
-  { title: "Pratoni 2022 cross-country preview", discipline: "eventing", videoId: "lFTJfNT2AdI", credit: "FEI Eventing World Championship Pratoni 2022", status: "pending-review" },
-  { title: "Kentucky Derby 2022, full race", discipline: "racing", videoId: "wIYD42DV3Ro", credit: "NBC Sports", status: "pending-review" },
-  { title: "Kentucky Derby 2023, full race", discipline: "racing", videoId: "aUDgaN6iHFc", credit: "NBC Sports", status: "pending-review" },
-  { title: "Kentucky Derby 2024, full race", discipline: "racing", videoId: "C5Yb-2xEMzg", credit: "NBC Sports", status: "pending-review" },
-  { title: "Kentucky Derby 2025, full race", discipline: "racing", videoId: "NqrDJmmh1AA", credit: "NBC Sports", status: "pending-review" },
+  { title: "Grand Prix, FEI Dressage World Cup 2025/26, Göteborg", discipline: "dressage", videoId: "x_fXgq5s5cA", credit: "FEI YouTube channel", status: "approved" },
+  { title: "Grand Prix Freestyle, FEI Dressage Nations Cup 2026, Hagen", discipline: "dressage", videoId: "Vy4Suxxwlv4", credit: "FEI YouTube channel", status: "approved" },
+  { title: "Grand Prix Freestyle, FEI Dressage Nations Cup, Hickstead", discipline: "dressage", videoId: "W_4TcsSPWZo", credit: "FEI YouTube channel", status: "approved" },
+  { title: "Grand Prix Freestyle, FEI Dressage Nations Cup, Compiègne", discipline: "dressage", videoId: "ySXECig6ksU", credit: "FEI YouTube channel", status: "approved" },
+  { title: "Longines Grand Prix, FEI Jumping Nations Cup 2019, Langley", discipline: "show-jumping", videoId: "ppaomtEEERw", credit: "FEI YouTube channel", status: "approved" },
+  { title: "Longines Grand Prix, FEI Jumping Nations Cup 2019, St. Gallen", discipline: "show-jumping", videoId: "qO7to-xVqyE", credit: "FEI YouTube channel", status: "approved" },
+  { title: "Longines Grand Prix, FEI Jumping Nations Cup 2019, Dublin", discipline: "show-jumping", videoId: "IcaUqA3rf0Y", credit: "FEI YouTube channel", status: "approved" },
+  { title: "Full replay: Grand Prix, FEI Jumping Nations Cup 2018, St. Gallen", discipline: "show-jumping", videoId: "25gVVveXHjk", credit: "FEI YouTube channel", status: "approved" },
+  { title: "Cross-country, FEI Eventing Nations Cup 2022, Pratoni", discipline: "eventing", videoId: "A70NcS88SeM", credit: "FEI YouTube channel", status: "approved" },
+  { title: "Cross-country course walk-through, FEI World Championships 2022", discipline: "eventing", videoId: "I3mobxcAuoI", credit: "Organising committee, Pratoni 2022", status: "approved" },
+  { title: "Pratoni 2022 cross-country preview", discipline: "eventing", videoId: "lFTJfNT2AdI", credit: "FEI Eventing World Championship Pratoni 2022", status: "approved" },
+  { title: "Kentucky Derby 2022, full race", discipline: "racing", videoId: "wIYD42DV3Ro", credit: "NBC Sports", status: "approved" },
+  { title: "Kentucky Derby 2023, full race", discipline: "racing", videoId: "aUDgaN6iHFc", credit: "NBC Sports", status: "approved" },
+  { title: "Kentucky Derby 2024, full race", discipline: "racing", videoId: "C5Yb-2xEMzg", credit: "NBC Sports", status: "approved" },
+  { title: "Kentucky Derby 2025, full race", discipline: "racing", videoId: "NqrDJmmh1AA", credit: "NBC Sports", status: "approved" },
 ];
 
 // Sample entries copied from the design. Check or replace before publishing.
@@ -46,3 +46,5 @@ export const sampleEvents = [
   { title: "FEI Eventing Nations Cup", slug: "eventing", date: "Annual series" },
   { title: "NRHA Futurity, Oklahoma City", slug: "western", date: "Late Nov to early Dec" },
 ];
+
+export const approvedVideos = (): SeedVideo[] => videos.filter((video) => video.status === "approved");
