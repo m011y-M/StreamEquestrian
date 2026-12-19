@@ -43,14 +43,19 @@ export async function getEquestrianVideos(): Promise<EquestrianVideo[]> {
   url.searchParams.set("iiurlwidth", "1280");
   url.searchParams.set("format", "json");
 
-  const response = await fetch(url, {
-    headers: { "User-Agent": "StreamEquestrian/1.0 (Wikimedia Commons video feed)" },
-    next: { revalidate: 21600 },
-    signal: AbortSignal.timeout(10000),
-  });
-  if (!response.ok) return [];
-
-  const data = await response.json() as CommonsResponse;
+  let data: CommonsResponse;
+  try {
+    const response = await fetch(url, {
+      headers: { "User-Agent": "StreamEquestrian/1.0 (Wikimedia Commons video feed)" },
+      next: { revalidate: 21600 },
+      signal: AbortSignal.timeout(10000),
+    });
+    if (!response.ok) return [];
+    data = await response.json() as CommonsResponse;
+  } catch {
+    // Network failure must not break the page or the build; the page shows a friendly message instead.
+    return [];
+  }
   return Object.values(data.query?.pages ?? [])
     .map((page): EquestrianVideo | null => {
       const info = page.imageinfo?.[0];

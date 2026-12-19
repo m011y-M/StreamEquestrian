@@ -27,6 +27,8 @@ const categories: Record<string, string[]> = {
   dressage: ["Dressage", "Dressage in the United States"],
   hunting: ["Fox hunting"],
   endurance: ["Endurance riding"],
+  racing: ["Horse racing"],
+  western: ["Reining"],
   other: ["Equestrian sports", "Equestrianism"],
 };
 

@@ -5,11 +5,32 @@ export const disciplines = [
   { slug: "dressage", name: "Dressage", about: "Horse and rider perform set movements that judges score for accuracy and harmony." },
   { slug: "hunting", name: "Hunting", about: "Riders follow hounds across country, often along a laid scent trail." },
   { slug: "endurance", name: "Endurance", about: "Long-distance rides where the horse's health is checked along the way." },
-  { slug: "other", name: "More disciplines", about: "Endurance, driving, vaulting, reining and other equestrian sports." },
+  { slug: "racing", name: "Racing", about: "Thoroughbreds run flat races over set distances. The Kentucky Derby is the best-known race in the United States." },
+  { slug: "western", name: "Western", about: "Disciplines rooted in ranch work, such as reining, where horses perform spins, sliding stops and lead changes in a pattern." },
+  { slug: "other", name: "More disciplines", about: "Driving, vaulting and other equestrian sports." },
 ];
 
 // Add only videos you have the right to embed. videoId is the 11 characters after "v=".
-export const videos: { title: string; discipline: string; videoId: string; credit: string }[] = [];
+// status: "pending-review" until the checklist in CONTENT_POLICY.md has been completed, then "approved".
+// All entries play through the official YouTube embed from the owner's own channel. Nothing is re-hosted.
+export type SeedVideo = { title: string; discipline: string; videoId: string; credit: string; status: "pending-review" | "approved" };
+export const videos: SeedVideo[] = [
+  { title: "Grand Prix, FEI Dressage World Cup 2025/26, Göteborg", discipline: "dressage", videoId: "x_fXgq5s5cA", credit: "FEI YouTube channel", status: "pending-review" },
+  { title: "Grand Prix Freestyle, FEI Dressage Nations Cup 2026, Hagen", discipline: "dressage", videoId: "Vy4Suxxwlv4", credit: "FEI YouTube channel", status: "pending-review" },
+  { title: "Grand Prix Freestyle, FEI Dressage Nations Cup, Hickstead", discipline: "dressage", videoId: "W_4TcsSPWZo", credit: "FEI YouTube channel", status: "pending-review" },
+  { title: "Grand Prix Freestyle, FEI Dressage Nations Cup, Compiègne", discipline: "dressage", videoId: "ySXECig6ksU", credit: "FEI YouTube channel", status: "pending-review" },
+  { title: "Longines Grand Prix, FEI Jumping Nations Cup 2019, Langley", discipline: "show-jumping", videoId: "ppaomtEEERw", credit: "FEI YouTube channel", status: "pending-review" },
+  { title: "Longines Grand Prix, FEI Jumping Nations Cup 2019, St. Gallen", discipline: "show-jumping", videoId: "qO7to-xVqyE", credit: "FEI YouTube channel", status: "pending-review" },
+  { title: "Longines Grand Prix, FEI Jumping Nations Cup 2019, Dublin", discipline: "show-jumping", videoId: "IcaUqA3rf0Y", credit: "FEI YouTube channel", status: "pending-review" },
+  { title: "Full replay: Grand Prix, FEI Jumping Nations Cup 2018, St. Gallen", discipline: "show-jumping", videoId: "25gVVveXHjk", credit: "FEI YouTube channel", status: "pending-review" },
+  { title: "Cross-country, FEI Eventing Nations Cup 2022, Pratoni", discipline: "eventing", videoId: "A70NcS88SeM", credit: "FEI YouTube channel", status: "pending-review" },
+  { title: "Cross-country course walk-through, FEI World Championships 2022", discipline: "eventing", videoId: "I3mobxcAuoI", credit: "Organising committee, Pratoni 2022", status: "pending-review" },
+  { title: "Pratoni 2022 cross-country preview", discipline: "eventing", videoId: "lFTJfNT2AdI", credit: "FEI Eventing World Championship Pratoni 2022", status: "pending-review" },
+  { title: "Kentucky Derby 2022, full race", discipline: "racing", videoId: "wIYD42DV3Ro", credit: "NBC Sports", status: "pending-review" },
+  { title: "Kentucky Derby 2023, full race", discipline: "racing", videoId: "aUDgaN6iHFc", credit: "NBC Sports", status: "pending-review" },
+  { title: "Kentucky Derby 2024, full race", discipline: "racing", videoId: "C5Yb-2xEMzg", credit: "NBC Sports", status: "pending-review" },
+  { title: "Kentucky Derby 2025, full race", discipline: "racing", videoId: "NqrDJmmh1AA", credit: "NBC Sports", status: "pending-review" },
+];
 
 // Sample entries copied from the design. Check or replace before publishing.
 export const sampleMedia = [
@@ -17,8 +38,11 @@ export const sampleMedia = [
   { title: "Sunset Polo Match", slug: "polo", img: "m2", meta: "Polo • 3 days ago" },
   { title: "Eventing: Cross Country Course Walk", slug: "eventing", img: "m3", meta: "Eventing • 5 days ago" },
 ];
+// Dates change every year, so recurring events show a pattern. Check each organizer for current dates.
 export const sampleEvents = [
-  { title: "Westchester Polo Cup", slug: "polo", date: "May 17 – 19" },
-  { title: "Tryon Spring Classic", slug: "show-jumping", date: "May 23 – 26" },
-  { title: "Kentucky Three-Day Event", slug: "eventing", date: "Jun 6 – 9" },
+  { title: "Kentucky Derby, Churchill Downs", slug: "racing", date: "First Saturday in May" },
+  { title: "FEI Jumping Nations Cup", slug: "show-jumping", date: "Annual series" },
+  { title: "FEI Dressage Nations Cup", slug: "dressage", date: "Annual series" },
+  { title: "FEI Eventing Nations Cup", slug: "eventing", date: "Annual series" },
+  { title: "NRHA Futurity, Oklahoma City", slug: "western", date: "Late Nov to early Dec" },
 ];

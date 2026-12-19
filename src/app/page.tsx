@@ -9,8 +9,8 @@ import { createSupabaseServerClient } from "@/server/supabase/server";
 
 export const revalidate = 21600;
 
-const tiles: [string, string, IconName, string][] = [["Polo", "polo", "polo", "#fae6da"], ["Show Jumping", "show-jumping", "jump", "#e9ebe0"], ["Eventing", "eventing", "flag", "#e2ebd2"], ["Dressage", "dressage", "shoe", "#f4e3e8"], ["Hunting", "hunting", "horse", "#f8e6c3"], ["Endurance", "endurance", "mountain", "#dde7ee"]];
-const icon: Record<string, IconName> = { polo: "polo", "show-jumping": "jump", eventing: "flag" };
+const tiles: [string, string, IconName, string][] = [["Polo", "polo", "polo", "#fae6da"], ["Show Jumping", "show-jumping", "jump", "#e9ebe0"], ["Eventing", "eventing", "flag", "#e2ebd2"], ["Dressage", "dressage", "shoe", "#f4e3e8"], ["Hunting", "hunting", "horse", "#f8e6c3"], ["Endurance", "endurance", "mountain", "#dde7ee"], ["Racing", "racing", "horse", "#efe3d6"], ["Western", "western", "horse", "#e8dfcf"]];
+const icon: Record<string, IconName> = { polo: "polo", "show-jumping": "jump", eventing: "flag", dressage: "shoe", racing: "horse", western: "horse" };
 
 export default async function Home() {
   const photoFeed = await getHeroPhotoFeed();
@@ -72,7 +72,7 @@ export default async function Home() {
               </Link>
             )) : sampleEvents.map((event) => (
               <Link className="event" key={event.title} href={`/disciplines/${event.slug}`}>
-                <span><Icon name={icon[event.slug]} /></span>
+                <span><Icon name={icon[event.slug] ?? "horse"} /></span>
                 <div><strong>{event.title}</strong><br />{event.date}</div>
               </Link>
             ))}

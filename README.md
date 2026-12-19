@@ -1,6 +1,37 @@
 # StreamEquestrian
 A central media hub for all things equestrian.
 
+## Vision
+One free, easy place to watch and learn about horse sport. It serves riders, trainers and coaches, breeders, writers, fans of English and Western disciplines, and anyone with no horse experience at all. Newcomers get plain-language guides; experienced people get fast access to replays, events and governing bodies.
+
+## Audience
+- Riders and athletes in every discipline, including Western
+- Coaches and trainers
+- Breeders and horse owners
+- Writers and journalists
+- Fans
+- Complete beginners
+
+## Content types
+Events, disciplines (polo, eventing, show jumping, dressage, racing, Western, hunting, endurance and more), live streams, replays (VODs), videos, articles, venues and organizations.
+
+## Where media comes from
+- **Videos:** official YouTube embeds from the owner's own channel (`src/lib/content.ts`), plus freely licensed clips from Wikimedia Commons. Instagram posts can be embedded when submitted and approved.
+- **Photos:** Wikimedia Commons, shown with photographer and license.
+- **No AI-generated images or video.** See `CONTENT_POLICY.md` for the rules and the review checklist.
+
+## Cost
+Everything runs on free tiers: Vercel (hosting), Supabase (database and auth) and GitHub (code and CI). Check each provider's current limits. A custom domain is optional (about $10 to $15 a year). Upstash Redis for rate limiting is optional and also has a free tier.
+
+## Roadmap
+1. Finish the rights review for every `pending-review` video, then mark it `approved`.
+2. Replace sample images in `public/` with credited, real photographs.
+3. Add Western and racing video from verified sources, and more beginner explainers.
+4. Add article, venue and organization pages backed by the database.
+5. Add breeds, breeding and coaching content.
+6. Add a real events calendar with current dates.
+7. Automated checks for dead or blocked embeds.
+
 See the [architecture and development plan](docs/architecture-development-plan.md)
 for the proposed stack, security model, folder structure, risks, and phased
 implementation approach.
