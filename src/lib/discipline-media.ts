@@ -102,7 +102,8 @@ export async function getDisciplinePhotos(slug: string): Promise<DisciplinePhoto
         const photographer = text(metadata.Artist?.value) || text(metadata.Credit?.value);
         if (!photographer) continue;
         const imageText = `${page.title} ${description}`;
-        if (!/\b(?:horse|equestrian|rider|riding|polo|dressage|eventing|jumping|hunting)\b/i.test(imageText)) continue;
+        if (!/\b(?:horse|equestrian|rider|riding|polo|dressage|eventing|jumping|hunting|racing|reining)\b/i.test(imageText)) continue;
+        if (/\b(?:painting|drawing|sculpture|statue|illustration|logo|poster|postcard|engraving|lithograph)\b/i.test(imageText)) continue;
         found.push({
           title: text(description) || page.title.replace(/^File:/, "").replace(/\.[^.]+$/, "").replace(/[_-]+/g, " "),
           image,

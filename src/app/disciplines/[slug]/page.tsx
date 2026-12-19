@@ -19,7 +19,7 @@ export default async function Discipline({ params }: { params: Promise<{ slug: s
     .filter((v) => v.discipline === slug)
     .map((v) => ({ ...v, embed: createYouTubeEmbed(v.videoId) }))
     .filter((v) => v.embed !== null);
-  const commonsVideos = await getEquestrianVideos();
+  const commonsVideos = await getEquestrianVideos(slug);
   const photos = await getDisciplinePhotos(slug);
   const user = await getCurrentUser();
   let following = false;

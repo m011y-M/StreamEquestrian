@@ -4,7 +4,7 @@ export type HeroSlide = {
   image: string;
   alt: string;
   photographer: string;
-  country: "United States" | "Argentina";
+  country: "United States" | "Argentina" | "International";
   source: string;
   license: string;
   licenseUrl: string;

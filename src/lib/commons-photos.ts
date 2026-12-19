@@ -52,7 +52,7 @@ type Candidate = {
   title: string;
   timestamp: number;
   sport: string;
-  country: "United States" | "Argentina";
+  country: "United States" | "Argentina" | "International";
 };
 
 function plainText(value: string | undefined, maxLength = 180): string {
@@ -133,13 +133,15 @@ function findCountry(metadata: Record<string, CommonsMetadata>): Candidate["coun
   return null;
 }
 
-function buildCandidate(page: CommonsPage, sport: string): Candidate | null {
+function buildCandidate(page: CommonsPage, sport: string, strict = true): Candidate | null {
   if (page.ns !== 6) return null;
   const info = page.imageinfo?.[0];
   if (!info || !["image/jpeg", "image/png", "image/webp"].includes(info.mime ?? "")) return null;
 
   const metadata = info.extmetadata ?? {};
-  const country = findCountry(metadata);
+  // Strict mode keeps photos from the United States or Argentina only. Relaxed mode is a fallback
+  // used when strict mode finds nothing; it still requires a license, a credit and a real photo.
+  const country = findCountry(metadata) ?? (strict ? null : "International");
   const license = parseLicense(metadata.LicenseShortName?.value);
   const image = safeHttpsUrl(info.thumburl, ["upload.wikimedia.org", "thumb.wikimedia.org"]);
   const source = safeHttpsUrl(info.descriptionurl, ["commons.wikimedia.org"]);
@@ -149,7 +151,7 @@ function buildCandidate(page: CommonsPage, sport: string): Candidate | null {
   if (
     !country || !license || !image || !source || !photographer ||
     !/\b(?:horse|horses|equestrian|polo|rider|riders|riding|show jumping|eventing|dressage|horse show|jockey)\b/i.test(imageText) ||
-    /\b(?:painting|drawing|sculpture|statue|illustration|logo|poster|rendering)\b/i.test(imageText)
+    /\b(?:painting|drawing|sculpture|statue|illustration|logo|poster|postcard|engraving|lithograph|rendering)\b/i.test(imageText)
   ) return null;
 
   const title = description || page.title.replace(/^File:/, "").replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ");
@@ -157,7 +159,10 @@ function buildCandidate(page: CommonsPage, sport: string): Candidate | null {
   const originalDate = parseOriginalDate(metadata.DateTimeOriginal?.value);
   const timestamp = originalDate ?? (uploadedAt > Date.now() - 180 * 24 * 60 * 60 * 1000 ? uploadedAt : NaN);
   const recentCutoff = Date.now() - 3 * 365 * 24 * 60 * 60 * 1000;
-  if (
+  if (!strict) {
+    // Fallback: accept any date, but never a date in the future.
+    if (originalDate !== null && originalDate > Date.now() + 24 * 60 * 60 * 1000) return null;
+  } else if (
     !Number.isFinite(timestamp) ||
     timestamp < recentCutoff ||
     timestamp > Date.now() + 24 * 60 * 60 * 1000
@@ -167,10 +172,12 @@ function buildCandidate(page: CommonsPage, sport: string): Candidate | null {
     title: page.title,
     sport,
     country,
-    timestamp,
+    timestamp: Number.isFinite(timestamp) ? timestamp : (originalDate ?? (Number.isFinite(uploadedAt) ? uploadedAt : 0)),
     slide: {
       title: sport,
-      subtitle: `${country} · recent equestrian sport photography (${new Date(timestamp).getUTCFullYear()})`,
+      subtitle: strict
+        ? `${country} · recent equestrian sport photography (${new Date(timestamp).getUTCFullYear()})`
+        : "Equestrian photography from Wikimedia Commons",
       image,
       alt: description || `${sport} competition photograph`,
       photographer,
@@ -182,7 +189,7 @@ function buildCandidate(page: CommonsPage, sport: string): Candidate | null {
   };
 }
 
-async function fetchCategory(category: { title: string; label: string }): Promise<Candidate[]> {
+async function fetchCategory(category: { title: string; label: string }, strict = true): Promise<Candidate[]> {
   const url = new URL(commonsApi);
   const params: Record<string, string> = {
     action: "query",
@@ -208,7 +215,7 @@ async function fetchCategory(category: { title: string; label: string }): Promis
 
   const data = await response.json() as CommonsResponse;
   return Object.values(data.query?.pages ?? {})
-    .map((page) => buildCandidate(page, category.label))
+    .map((page) => buildCandidate(page, category.label, strict))
     .filter((candidate): candidate is Candidate => candidate !== null)
     .slice(0, 8);
 }
@@ -244,8 +251,15 @@ export async function getHeroPhotoFeed(): Promise<{ slides: HeroSlide[]; status:
       console.warn(`Unable to load ${categories[index].label} photos.`, result.reason);
     }
   });
+  let usedFallback = false;
   if (candidates.length === 0) {
-    console.warn("No recent, attribution-ready equestrian photos from the United States or Argentina are available.");
+    console.warn("No recent photos from the United States or Argentina; using the relaxed licensed-photo fallback.");
+    const relaxed = await Promise.allSettled(categories.slice(0, 10).map((category) => fetchCategory(category, false)));
+    relaxed.forEach((result) => { if (result.status === "fulfilled") candidates.push(...result.value); });
+    usedFallback = candidates.length > 0;
+  }
+  if (candidates.length === 0) {
+    console.warn("No attribution-ready equestrian photos are available.");
     return { slides: [], status: "empty" };
   }
 
@@ -305,6 +319,6 @@ export async function getHeroPhotoFeed(): Promise<{ slides: HeroSlide[]; status:
   const slides = chosen.map((candidate) => candidate.slide);
   return {
     slides,
-    status: hasViewData ? "popular" : "recent",
+    status: usedFallback ? "fallback" : hasViewData ? "popular" : "recent",
   };
 }

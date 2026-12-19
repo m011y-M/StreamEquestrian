@@ -31,11 +31,23 @@ function text(value: string | undefined): string {
     .trim();
 }
 
-export async function getEquestrianVideos(): Promise<EquestrianVideo[]> {
+const searchTerms: Record<string, string> = {
+  polo: "polo",
+  "show-jumping": "show jumping",
+  eventing: "eventing OR cross-country",
+  dressage: "dressage",
+  hunting: "fox hunting",
+  endurance: "endurance riding",
+  racing: "horse racing",
+  western: "reining OR cutting OR barrel racing OR rodeo",
+};
+
+export async function getEquestrianVideos(discipline?: string): Promise<EquestrianVideo[]> {
+  const terms = discipline && searchTerms[discipline] ? `${searchTerms[discipline]} horse` : "equestrian sport";
   const url = new URL("https://commons.wikimedia.org/w/api.php");
   url.searchParams.set("action", "query");
   url.searchParams.set("generator", "search");
-  url.searchParams.set("gsrsearch", "equestrian sport filetype:video");
+  url.searchParams.set("gsrsearch", `${terms} filetype:video`);
   url.searchParams.set("gsrlimit", "12");
   url.searchParams.set("gsrnamespace", "6");
   url.searchParams.set("prop", "imageinfo");

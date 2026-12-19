@@ -21,7 +21,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
             <Link href="/" className="brand"><img src="/logo-header.png" alt="" />StreamEquestrian</Link>
             <nav aria-label="Disciplines">
               {[["Polo", "polo"], ["Show Jumping", "show-jumping"], ["Eventing", "eventing"], ["Dressage", "dressage"]].map(([n, v]) => <Link key={v} href={`/disciplines/${v}`}>{n}</Link>)}
-              <details><summary>More ▾</summary><div>{[["Hunting", "hunting"], ["Endurance", "endurance"], ["Other", "other"]].map(([n, v]) => <a key={v} href={`/disciplines/${v}`}>{n}</a>)}</div></details>
+              <details><summary>More ▾</summary><div>{[["Racing", "racing"], ["Western", "western"], ["Hunting", "hunting"], ["Endurance", "endurance"], ["Other", "other"]].map(([n, v]) => <a key={v} href={`/disciplines/${v}`}>{n}</a>)}</div></details>
             </nav>
             <form action="/discover"><Icon name="search" size={20} /><input name="q" type="search" maxLength={60} placeholder="Search events, people, media..." aria-label="Search" /></form>
             <details><summary aria-label="Notifications"><Icon name="bell" /></summary><div>No notifications yet.</div></details>
