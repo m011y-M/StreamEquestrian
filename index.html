@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StreamEquestrian</title>
+<meta name="description" content="A central media hub for all things equestrian.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6f4;--ink:#10251d;--green:#14513b;--sand:#d9c49a;--pole:#b3263a;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1c17;--ink:#e8efeb;--green:#0a3626}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.6 "Bricolage Grotesque",system-ui,sans-serif}
+.wrap{max-width:64rem;margin:auto;padding:0 1.25rem}
+header{background:var(--green);color:#fff}
+nav{display:flex;flex-wrap:wrap;gap:1.25rem;padding-top:1rem;padding-bottom:1rem;align-items:center}
+nav strong{margin-right:auto;font-weight:800}
+a{color:inherit;text-underline-offset:.25em}
+a:focus-visible{outline:3px solid var(--sand);outline-offset:3px}
+h1{font-size:clamp(2.6rem,8vw,5.5rem);line-height:1;letter-spacing:-.02em;margin:0;padding:3rem 0;max-width:12ch}
+.pole{height:14px;background:repeating-linear-gradient(90deg,var(--pole) 0 4rem,#fff 4rem 8rem)}
+section{display:grid;grid-template-columns:14rem 1fr;gap:1rem;padding:2.5rem 0;border-bottom:2px solid var(--sand)}
+h2{margin:0;font-weight:800;line-height:1.2}
+p{margin:0;max-width:60ch}
+footer{padding-top:2rem;padding-bottom:2rem}
+@media (max-width:40rem){section{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <nav class="wrap" aria-label="Main">
+    <strong>StreamEquestrian</strong>
+    <a href="#live">Live</a>
+    <a href="#replays">Replays</a>
+    <a href="#news">News</a>
+    <a href="#podcasts">Podcasts</a>
+  </nav>
+  <h1 class="wrap">All things equestrian, in one place.</h1>
+  <div class="pole" aria-hidden="true"></div>
+</header>
+<main class="wrap">
+  <section id="live">
+    <h2>Live</h2>
+    <p>No live streams yet. Show and event coverage will appear here.</p>
+  </section>
+  <section id="replays">
+    <h2>Replays</h2>
+    <p>Recorded rounds, tests and clinics are coming soon.</p>
+  </section>
+  <section id="news">
+    <h2>News</h2>
+    <p>Stories from jumping, dressage, eventing, western and more are coming soon.</p>
+  </section>
+  <section id="podcasts">
+    <h2>Podcasts</h2>
+    <p>Conversations with riders, trainers and organizers are coming soon.</p>
+  </section>
+</main>
+<footer class="wrap">© 2026 StreamEquestrian</footer>
+</body>
+</html>
