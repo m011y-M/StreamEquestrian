@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StreamEquestrian</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="index.html">StreamEquestrian</a>
+    <a href="browse.html?type=live">Live</a>
+    <a href="browse.html?type=replay">Replays</a>
+    <a href="browse.html?type=news">News</a>
+    <a href="browse.html?type=podcast">Podcasts</a>
+    <a href="browse.html?type=event">Events</a>
+  </nav>
+  <h1 class="wrap" id="title">All things equestrian, in one place.</h1>
+  <div class="pole" aria-hidden="true"></div>
+</header>
+<main class="wrap">
+  <h2>Coming up</h2>
+  <ul id="list" aria-live="polite"></ul>
+</main>
+<footer class="wrap">© 2026 StreamEquestrian</footer>
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
